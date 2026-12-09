@@ -41,7 +41,10 @@
 - コピー&ペーストで使用可能
 - 必須フィールドを含む
 
-### 6. **setup-seminar-blog.md** （このファイル）
+### 6. **DEPLOYMENT.md** （デプロイガイド）
+公開の仕組みとトラブル対応
+
+### 7. **setup-seminar-blog.md** （このファイル）
 プロジェクトの全体的な説明
 
 ---
@@ -62,21 +65,21 @@ npm install
 npm run dev
 
 # 4. ブラウザで確認
-# http://localhost:3000 を開く
+# http://localhost:4321/kklab-blog/ を開く
 ```
 
 ### 投稿を作成・公開
 
 ```bash
 # 1. src/content/blog/ に新しい .md ファイルを作成
-# 例: 2024-12-10-my-post.md
+# 例: 2026-12-10-my-post.md
 
 # 2. ファイルにメタデータと記事を記載
 # POSTING_GUIDE.md を参考に
 
 # 3. ローカルで確認
 npm run dev
-# http://localhost:3000/blog で確認
+# http://localhost:4321/kklab-blog/blog/ で確認
 
 # 4. 公開
 git add .
@@ -95,22 +98,25 @@ kklab-blog/
 ├── POSTING_GUIDE_DETAILED.md   # 詳細なマニュアル
 ├── POSTING_GUIDE_HTML.html     # HTML版マニュアル
 ├── POSTING_TEMPLATE.md         # 投稿テンプレート
+├── DEPLOYMENT.md               # デプロイガイド
 ├── setup-seminar-blog.md       # このファイル
 ├── astro.config.mjs            # Astro設定
 ├── package.json                # 依存パッケージ
 ├── src/
 │   ├── content/
 │   │   ├── blog/              # 📝 投稿ファイルはここ！
-│   │   │   ├── 2024-12-10-welcome.md
+│   │   │   ├── 2026-12-10-welcome.md
 │   │   │   └── ... 他の投稿
-│   │   └── config.ts          # コンテンツ設定
+│   ├── content.config.ts      # コンテンツ設定（フロントマターの定義）
+│   ├── consts.ts              # サイト名・説明文などの設定
 │   ├── assets/
 │   │   ├── blog/              # 🖼️ 投稿用の画像はここ！
 │   │   └── fonts/
 │   ├── components/            # Astro コンポーネント
 │   ├── layouts/               # ページレイアウト
 │   ├── pages/                 # ページコンポーネント
-│   └── styles/                # CSS スタイル
+│   ├── styles/                # CSS スタイル
+│   └── utils/                 # リンク生成などの共通処理
 └── public/                     # 静的アセット
 
 🔑 重要なフォルダ:
@@ -141,7 +147,6 @@ kklab-blog/
 - 内部リンク
 
 ### 4. **高性能**
-- Lighthouse スコア: 100/100
 - 高速ロード
 - SEO最適化
 
@@ -188,9 +193,9 @@ npm install
 title: "機械学習プロジェクト（12月）進捗報告"
 description: "データセットの準備が完了し、モデルの学習を開始しました"
 author: "山田太郎"
-pubDate: 2024-12-10
+pubDate: 2026-12-10
 tags: ["研究進捗", "機械学習"]
-heroImage: "/blog-placeholder-1.jpg"
+heroImage: "../../assets/blog-placeholder-1.jpg"
 ---
 
 ## 先月の目標
@@ -211,13 +216,13 @@ heroImage: "/blog-placeholder-1.jpg"
 title: "第1回ゼミ報告会レポート"
 description: "12月のゼミ報告会での各メンバーの発表内容"
 author: "鈴木花子"
-pubDate: 2024-12-10
+pubDate: 2026-12-10
 tags: ["報告会", "December"]
 ---
 
 ## 開催概要
 
-**日時**: 2024年12月10日 14:00-16:00
+**日時**: 2026年12月10日 14:00-16:00
 **場所**: B棟 302号室
 **参加者**: 6名
 
@@ -231,7 +236,7 @@ tags: ["報告会", "December"]
 title: "PyTorchでのGPU利用方法"
 description: "効率的にGPUを活用してモデル学習を高速化する方法"
 author: "佐藤健一"
-pubDate: 2024-12-10
+pubDate: 2026-12-10
 tags: ["技術", "PyTorch", "GPU"]
 ---
 
@@ -253,8 +258,8 @@ tags: ["技術", "PyTorch", "GPU"]
 `src/consts.ts` を編集：
 
 ```typescript
-export const SITE_TITLE = 'ゼミ用ブログ';
-export const SITE_DESCRIPTION = 'Welcome to my research blog!';
+export const SITE_TITLE = 'KKLab ブログ';
+export const SITE_DESCRIPTION = '名古屋市立大学 河合勝彦研究室 (KKLab) のゼミブログ。…';
 ```
 
 ### サイトのデザインを変更
@@ -276,10 +281,10 @@ export const SITE_DESCRIPTION = 'Welcome to my research blog!';
 // 必須フィールド
 title: string              // 投稿のタイトル
 description: string       // 説明文
-author: string            // 投稿者名
 pubDate: Date             // 公開日
 
 // オプションフィールド
+author?: string           // 投稿者名（省略すると「匿名」）
 updatedDate?: Date        // 更新日
 heroImage?: ImageMetadata // トップ画像
 tags?: string[]           // タグ（配列）
@@ -294,9 +299,8 @@ tags?: string[]           // タグ（配列）
 - [ ] GitHub にリポジトリが作成されている
 - [ ] `npm install` が成功している
 - [ ] `npm run dev` でサーバーが起動する
-- [ ] ブラウザで http://localhost:3000 にアクセスできる
+- [ ] ブラウザで http://localhost:4321/kklab-blog/ にアクセスできる
 - [ ] ブログページにウェルカム投稿が表示されている
-- [ ] `src/content/blog/` に `.md` ファイルが複数ある
 - [ ] 投稿マニュアルをメンバーに配布した
 - [ ] メンバーを GitHub Collaborator として招待した
 

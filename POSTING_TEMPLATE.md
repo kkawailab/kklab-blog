@@ -2,9 +2,9 @@
 title: "タイトルをここに書く"
 description: "この投稿についての簡潔な説明（検索結果やプレビューで表示されます）"
 author: "あなたの名前"
-pubDate: 2024-12-10
-updatedDate: 2024-12-11
-heroImage: "/blog-placeholder-about.jpg"
+pubDate: 2026-12-10
+updatedDate: 2026-12-11
+heroImage: "../../assets/blog-placeholder-about.jpg"
 tags: ["タグ1", "タグ2", "タグ3"]
 ---
 

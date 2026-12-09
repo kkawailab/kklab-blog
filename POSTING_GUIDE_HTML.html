@@ -269,11 +269,11 @@ cd kklab-blog</code></pre>
             <h3>ステップ 3: 新しい投稿ファイルを作成</h3>
             <p><code>src/content/blog/</code> フォルダに新しい <code>.md</code> ファイルを作成します。</p>
             <pre><code># ファイル名は日付とタイトルを含めるのがお勧め
-# 例: 2024-12-10-my-first-post.md</code></pre>
+# 例: 2026-12-10-my-first-post.md</code></pre>
             
             <h3>ステップ 4: ローカルで確認</h3>
             <pre><code>npm run dev</code></pre>
-            <p>ブラウザで <code>http://localhost:3000</code> を開いてプレビューします。</p>
+            <p>ブラウザで <code>http://localhost:4321/kklab-blog/</code> を開いてプレビューします。</p>
             
             <h3>ステップ 5: 変更をコミットしてプッシュ</h3>
             <pre><code>git add .
@@ -289,7 +289,7 @@ git push origin main</code></pre>
             <ul>
                 <li><strong>推奨形式</strong>: <code>YYYY-MM-DD-title.md</code>
                     <ul>
-                        <li>例: <code>2024-12-10-seminar-report.md</code></li>
+                        <li>例: <code>2026-12-10-seminar-report.md</code></li>
                     </ul>
                 </li>
                 <li><strong>その他の形式</strong>: <code>my-post.md</code> なども使用可能</li>
@@ -308,9 +308,9 @@ git push origin main</code></pre>
 title: "投稿のタイトル"
 description: "この投稿についての簡潔な説明"
 author: "あなたの名前"
-pubDate: 2024-12-10
-updatedDate: 2024-12-11
-heroImage: "/blog-placeholder-1.jpg"
+pubDate: 2026-12-10
+updatedDate: 2026-12-11
+heroImage: "../../assets/blog-placeholder-1.jpg"
 tags: ["タグ1", "タグ2"]
 ---</div>
             
@@ -347,19 +347,19 @@ tags: ["タグ1", "タグ2"]
                         <td><code>pubDate</code></td>
                         <td>✅ 必須</td>
                         <td>公開日（YYYY-MM-DD形式）</td>
-                        <td>2024-12-10</td>
+                        <td>2026-12-10</td>
                     </tr>
                     <tr>
                         <td><code>updatedDate</code></td>
                         <td>❌ オプション</td>
                         <td>更新日（指定しない場合は不要）</td>
-                        <td>2024-12-11</td>
+                        <td>2026-12-11</td>
                     </tr>
                     <tr>
                         <td><code>heroImage</code></td>
                         <td>❌ オプション</td>
                         <td>投稿のトップ画像</td>
-                        <td>"/blog-placeholder-1.jpg"</td>
+                        <td>"../../assets/blog-placeholder-1.jpg"</td>
                     </tr>
                     <tr>
                         <td><code>tags</code></td>
@@ -416,7 +416,7 @@ function hello() {
 title: "第1回ゼミ報告会"
 description: "12月のゼミ報告会での各メンバーの発表内容"
 author: "山田太郎"
-pubDate: 2024-12-10
+pubDate: 2026-12-10
 tags: ["報告会", "研究進捗"]
 ---
 
@@ -452,16 +452,16 @@ tags: ["報告会", "研究進捗"]
             
             <h3>ステップ 2: 投稿内で参照</h3>
             <p>マークダウン内で以下のように記載します</p>
-            <pre><code>![画像の説明](../../../assets/blog/my-image.png)</code></pre>
+            <pre><code>![画像の説明](../../assets/blog/my-image.png)</code></pre>
             
             <div class="warning-box">
                 <strong>⚠️ 重要</strong>
-                <p>相対パスを正しく指定することが重要です。<code>../../../</code> は投稿ファイルから <code>src/</code> ディレクトリまでの相対パスです。</p>
+                <p>相対パスを正しく指定することが重要です。<code>../../</code> は投稿ファイル（<code>src/content/blog/</code>）から <code>src/</code> ディレクトリまでの相対パスです。<code>/</code> で始まるパスは使えません。</p>
             </div>
             
             <h3>ステップ 3: トップ画像として設定（オプション）</h3>
             <p>フロントマターで <code>heroImage</code> を指定すると、投稿の上部に大きく表示されます</p>
-            <pre><code>heroImage: "/blog-placeholder-1.jpg"</code></pre>
+            <pre><code>heroImage: "../../assets/blog-placeholder-1.jpg"</code></pre>
             
             <h2 id="publish"><span class="emoji">📤</span> 投稿の公開</h2>
             
@@ -470,7 +470,7 @@ tags: ["報告会", "研究進捗"]
                 <strong>ステップ 1: ターミナルで以下を実行</strong>
                 <pre><code>npm run dev</code></pre>
                 <strong>ステップ 2: ブラウザで確認</strong>
-                <p><code>http://localhost:3000</code> を開いて新しい投稿が表示されることを確認します。</p>
+                <p><code>http://localhost:4321/kklab-blog/</code> を開いて新しい投稿が表示されることを確認します。</p>
                 <strong>ステップ 3: 終了する場合</strong>
                 <p>ターミナルで <code>Ctrl + C</code> キーを押します。</p>
             </div>

@@ -30,14 +30,14 @@ npm install
 `src/content/blog/` フォルダに新しい `.md` ファイルを作成します。
 ```bash
 # ファイル名は日付とタイトルを含めるのがお勧め
-# 例: 2024-12-10-my-first-post.md
+# 例: 2026-12-10-my-first-post.md
 ```
 
 ### 4. ローカルで確認
 ```bash
 npm run dev
 ```
-ブラウザで http://localhost:3000 を開いてプレビューします。
+ブラウザで http://localhost:4321/kklab-blog/ を開いてプレビューします。
 
 ### 5. 変更をコミットしてプッシュ
 ```bash
@@ -55,7 +55,7 @@ git push origin main
 
 ### ファイル名の形式
 - **推奨形式**: `YYYY-MM-DD-title.md`
-  - 例: `2024-12-10-seminar-report.md`
+  - 例: `2026-12-10-seminar-report.md`
 - **その他の形式**: `my-post.md` なども使用可能です
 
 ---
@@ -70,9 +70,9 @@ git push origin main
 title: "投稿のタイトル"
 description: "この投稿についての簡潔な説明（検索結果やプレビューで表示されます）"
 author: "あなたの名前"
-pubDate: 2024-12-10
-updatedDate: 2024-12-11
-heroImage: "/blog-placeholder-about.jpg"
+pubDate: 2026-12-10
+updatedDate: 2026-12-11
+heroImage: "../../assets/blog-placeholder-about.jpg"
 tags: ["タグ1", "タグ2", "タグ3"]
 ---
 ```
@@ -84,9 +84,9 @@ tags: ["タグ1", "タグ2", "タグ3"]
 | `title` | ✅ | 投稿のタイトル | `"機械学習プロジェクトの報告"` |
 | `description` | ✅ | 投稿の説明（150字以内推奨） | `"今年のプロジェクトの成果と今後の課題について報告します"` |
 | `author` | ✅ | 投稿者の名前 | `"山田太郎"` |
-| `pubDate` | ✅ | 公開日（YYYY-MM-DD形式） | `2024-12-10` |
-| `updatedDate` | ❌ | 更新日（指定しない場合は不要） | `2024-12-11` |
-| `heroImage` | ❌ | 投稿のトップ画像（指定しない場合は表示なし） | `"/blog-placeholder-1.jpg"` |
+| `pubDate` | ✅ | 公開日（YYYY-MM-DD形式） | `2026-12-10` |
+| `updatedDate` | ❌ | 更新日（指定しない場合は不要） | `2026-12-11` |
+| `heroImage` | ❌ | 投稿のトップ画像（指定しない場合は表示なし） | `"../../assets/blog-placeholder-1.jpg"` |
 | `tags` | ❌ | カテゴリー・タグ（複数指定可、指定しない場合は空配列） | `["研究", "レポート"]` |
 
 ---
@@ -135,8 +135,8 @@ function hello() {
 title: "第1回ゼミ報告会"
 description: "12月のゼミ報告会での各メンバーの発表内容と議論をまとめました"
 author: "山田太郎"
-pubDate: 2024-12-10
-updatedDate: 2024-12-11
+pubDate: 2026-12-10
+updatedDate: 2026-12-11
 tags: ["報告会", "研究進捗"]
 ---
 
@@ -181,13 +181,13 @@ tags: ["報告会", "研究進捗"]
 2. **投稿内での参照**  
    マークダウン内で以下のように記載します
    ```markdown
-   ![画像の説明](../../../assets/blog/my-image.png)
+   ![画像の説明](../../assets/blog/my-image.png)
    ```
 
 3. **トップ画像として設定（オプション）**  
    フロントマターで `heroImage` を指定すると、投稿の上部に大きく表示されます
    ```yaml
-   heroImage: "/blog-placeholder-1.jpg"
+   heroImage: "../../assets/blog-placeholder-1.jpg"
    ```
 
 ---
@@ -201,7 +201,7 @@ tags: ["報告会", "研究進捗"]
    npm run dev
    ```
 
-2. ブラウザで http://localhost:3000 を開く
+2. ブラウザで http://localhost:4321/kklab-blog/ を開く
 
 3. 新しい投稿が表示されることを確認
 

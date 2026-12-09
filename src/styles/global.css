@@ -76,6 +76,32 @@ p {
 .prose p {
 	margin-bottom: 2em;
 }
+/* 記事本文: 見出しの前に余白を取り、日本語の見出しが大きくなりすぎないようにする */
+.prose h2,
+.prose h3,
+.prose h4 {
+	margin-top: 2em;
+	line-height: 1.4;
+}
+.prose h2 {
+	font-size: 1.8em;
+}
+.prose h3 {
+	font-size: 1.4em;
+}
+.prose h4 {
+	font-size: 1.15em;
+}
+.prose table {
+	margin-bottom: 2em;
+	border-collapse: collapse;
+}
+.prose th,
+.prose td {
+	padding: 0.4em 0.8em;
+	border-bottom: 1px solid rgb(var(--gray-light));
+	text-align: left;
+}
 textarea {
 	width: 100%;
 	font-size: 16px;

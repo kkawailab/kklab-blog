@@ -1,66 +1,73 @@
-# ゼミ用ブログ（Astro Blog）
+# KKLab ブログ
 
-Astro を使った、ゼミメンバー誰もが簡単に投稿できるブログです。
+名古屋市立大学 河合勝彦研究室 (KKLab) のゼミブログです。[Astro](https://astro.build/) で作られており、Markdown ファイルを追加してプッシュするだけで記事を公開できます。
 
-## 📚 ドキュメント
+**公開 URL: https://kklab.mobi/kklab-blog/**
 
-- **[投稿マニュアル](./POSTING_GUIDE.md)** - マークダウン形式（推奨）
-- **[投稿マニュアルHTML版](./POSTING_GUIDE_HTML.html)** - ブラウザで表示可能
-- **[投稿テンプレート](./POSTING_TEMPLATE.md)** - コピーして使える投稿テンプレート
+## ドキュメント
 
-## ✨ 機能
+| ファイル | 内容 |
+| :--- | :--- |
+| [POSTING_GUIDE.md](./POSTING_GUIDE.md) | 投稿マニュアル（まずはこれ） |
+| [POSTING_GUIDE_DETAILED.md](./POSTING_GUIDE_DETAILED.md) | 投稿マニュアル（詳細版） |
+| [POSTING_GUIDE_HTML.html](./POSTING_GUIDE_HTML.html) | 投稿マニュアル（ブラウザ表示・印刷用） |
+| [POSTING_TEMPLATE.md](./POSTING_TEMPLATE.md) | 記事のひな形 |
+| [DEPLOYMENT.md](./DEPLOYMENT.md) | 公開の仕組みとトラブル対応 |
+| [setup-seminar-blog.md](./setup-seminar-blog.md) | プロジェクト全体の説明 |
 
-- ✅ ゼミメンバー誰もが簡単に投稿可能
-- ✅ マークダウン形式で記事作成
-- ✅ 画像・タグ・作成者情報のサポート
-- ✅ 完全な日本語対応
-- ✅ 高速パフォーマンス（Lighthouse 100/100）
-- ✅ SEO対応
-- ✅ RSS フィード対応
+## はじめかた
 
-## 🚀 Project Structure
+Node.js 22.23.4 以上が必要です。
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-├── public/
-├── src/
-│   ├── assets/
-│   ├── components/
-│   ├── content/
-│   ├── layouts/
-│   └── pages/
-├── astro.config.mjs
-├── README.md
-├── package.json
-└── tsconfig.json
+```bash
+git clone https://github.com/kkawailab/kklab-blog.git
+cd kklab-blog
+npm install
+npm run dev
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+ブラウザで http://localhost:4321/kklab-blog/ を開くとプレビューできます。
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## 記事を投稿する
 
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
+1. `POSTING_TEMPLATE.md` を `src/content/blog/` にコピーし、`2026-12-10-my-post.md` のような名前を付ける
+2. フロントマター（タイトル・説明・投稿者・公開日・タグ）と本文を書く
+3. `npm run dev` で表示を確認する
+4. `main` ブランチにプッシュすると、数分で自動的に公開される
 
-Any static assets, like images, can be placed in the `public/` directory.
+画像は `src/assets/blog/` に置き、記事からは `../../assets/blog/ファイル名` で参照します。
 
-## 🧞 Commands
+## コマンド
 
-All commands are run from the root of the project, from a terminal:
+| コマンド | 動作 |
+| :--- | :--- |
+| `npm install` | 依存パッケージをインストール |
+| `npm run dev` | 開発サーバーを起動（http://localhost:4321/kklab-blog/） |
+| `npm run build` | 本番用サイトを `./dist/` に生成 |
+| `npm run preview` | 生成したサイトをローカルで確認 |
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## 構成
 
-## 👀 Want to learn more?
+```text
+├── .github/workflows/deploy.yml  # 自動デプロイの設定
+├── astro.config.mjs              # Astro の設定（公開 URL など）
+├── public/                       # そのまま配信するファイル（favicon など）
+└── src/
+    ├── assets/
+    │   └── blog/                 # 記事用の画像
+    ├── components/               # ヘッダー・フッターなどの部品
+    ├── content/
+    │   └── blog/                 # 記事（.md / .mdx）
+    ├── content.config.ts         # フロントマターの定義
+    ├── consts.ts                 # サイト名・説明文
+    ├── layouts/                  # 記事ページのレイアウト
+    ├── pages/                    # トップ・記事一覧などのページ
+    ├── styles/                   # CSS
+    └── utils/                    # リンク生成などの共通処理
+```
 
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+サイト内リンクを書くときは、ベースパス（`/kklab-blog`）を付けるために `src/utils/url.ts` の `withBase()` を使ってください。
 
-## Credit
+## クレジット
 
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+テーマは Astro 公式のブログテンプレート（[Bear Blog](https://github.com/HermanMartinus/bearblog/) ベース）を元にしています。

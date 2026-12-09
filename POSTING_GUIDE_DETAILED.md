@@ -89,9 +89,9 @@ YYYY-MM-DD-title.md
 
 **例:**
 ```
-2024-12-10-seminar-report.md
-2024-12-15-research-findings.md
-2024-12-20-project-update.md
+2026-12-10-seminar-report.md
+2026-12-15-research-findings.md
+2026-12-20-project-update.md
 ```
 
 > **📝 ファイル名のルール:**
@@ -112,9 +112,9 @@ YYYY-MM-DD-title.md
 title: "タイトルをここに書く"
 description: "この投稿についての簡潔な説明（150字以内推奨）"
 author: "あなたの名前"
-pubDate: 2024-12-10
-updatedDate: 2024-12-11
-heroImage: "/blog-placeholder-1.jpg"
+pubDate: 2026-12-10
+updatedDate: 2026-12-11
+heroImage: "../../assets/blog-placeholder-1.jpg"
 tags: ["タグ1", "タグ2", "タグ3"]
 ---
 ```
@@ -133,13 +133,13 @@ tags: ["タグ1", "タグ2", "タグ3"]
 
 ### heroImage の選択肢
 
-プリセットされた画像から選択できます：
-- `/blog-placeholder-1.jpg` - 青系
-- `/blog-placeholder-2.jpg` - 赤系
-- `/blog-placeholder-3.jpg` - 緑系
-- `/blog-placeholder-4.jpg` - 紫系
-- `/blog-placeholder-5.jpg` - オレンジ系
-- `/blog-placeholder-about.jpg` - グレー系
+自分の画像が無い場合は、あらかじめ用意された画像を使えます（パスは投稿ファイルからの相対パスで書きます）：
+- `../../assets/blog-placeholder-1.jpg`
+- `../../assets/blog-placeholder-2.jpg`
+- `../../assets/blog-placeholder-3.jpg`
+- `../../assets/blog-placeholder-4.jpg`
+- `../../assets/blog-placeholder-5.jpg`
+- `../../assets/blog-placeholder-about.jpg`
 
 ### 実例
 
@@ -148,9 +148,9 @@ tags: ["タグ1", "タグ2", "タグ3"]
 title: "12月ゼミ報告会の内容まとめ"
 description: "今月のゼミ報告会で発表された各メンバーの研究進捗と主な議論内容"
 author: "山田太郎"
-pubDate: 2024-12-10
-updatedDate: 2024-12-11
-heroImage: "/blog-placeholder-3.jpg"
+pubDate: 2026-12-10
+updatedDate: 2026-12-11
+heroImage: "../../assets/blog-placeholder-3.jpg"
 tags: ["報告会", "研究進捗", "December"]
 ---
 ```
@@ -211,7 +211,7 @@ tags: ["報告会", "研究進捗", "December"]
 ```markdown
 [テキスト](URL)
 [GitHub](https://github.com)
-[内部リンク](../../../POSTING_GUIDE.md)
+[ブログ内の別の記事](../2026-12-10-welcome/)
 ```
 
 #### コード
@@ -237,7 +237,7 @@ npm run dev
 \`\`\`yaml
 title: "Example"
 author: "Me"
-pubDate: 2024-12-10
+pubDate: 2026-12-10
 \`\`\`
 ```
 
@@ -263,13 +263,13 @@ pubDate: 2024-12-10
 title: "第1回ゼミ報告会レポート"
 description: "12月10日開催のゼミ報告会の要点と議論内容をまとめました"
 author: "山田太郎"
-pubDate: 2024-12-10
+pubDate: 2026-12-10
 tags: ["報告会", "研究進捗"]
 ---
 
 ## 開催概要
 
-**開催日時**: 2024年12月10日（木） 14:00-16:00
+**開催日時**: 2026年12月10日（木） 14:00-16:00
 **場所**: B棟 302号室
 **参加者**: 6名
 
@@ -342,12 +342,13 @@ src/assets/blog/
 マークダウン形式で以下のように記載します：
 
 ```markdown
-![画像の説明文](../../../assets/blog/my-image.png)
+![画像の説明文](../../assets/blog/my-image.png)
 ```
 
 > **📝 重要**
 > - 相対パスを正しく指定してください
-> - `../../../` は投稿ファイル（`src/content/blog/`）から `src/` までのパスです
+> - `../../` は投稿ファイル（`src/content/blog/`）から `src/` までのパスです
+> - `/` で始まるパス（例: `/my-image.png`）は使えません。ビルドエラーになります
 > - ファイル名は大文字小文字を区別します
 
 ### ステップ 4: トップ画像として設定
@@ -355,7 +356,7 @@ src/assets/blog/
 フロントマターで `heroImage` を指定すると、投稿のトップに大きく表示されます：
 
 ```yaml
-heroImage: "/assets/blog/my-featured-image.jpg"
+heroImage: "../../assets/blog/my-featured-image.jpg"
 ```
 
 ---
@@ -371,7 +372,7 @@ npm run dev
 **実行結果:**
 ```
  astro  v7.4.14 ready in 1494 ms
-┃ Local    http://localhost:3000/
+┃ Local    http://localhost:4321/kklab-blog/
 ┃ Network  use --host to expose
 watching for file changes...
 ```
@@ -380,12 +381,12 @@ watching for file changes...
 
 ブラウザを開いて以下のURLにアクセス：
 ```
-http://localhost:3000
+http://localhost:4321/kklab-blog/
 ```
 
 ### ステップ 3: ブログページで投稿を確認
 
-左メニューの `Blog` をクリックして、あなたの投稿が表示されているか確認します。
+上部メニューの「ブログ」をクリックして、あなたの投稿が表示されているか確認します。
 
 **新しい投稿が反映されない場合:**
 1. ファイルが `src/content/blog/` に保存されているか確認
@@ -462,7 +463,7 @@ To github.com:kkawailab/kklab-blog.git
 **A:** 以下を確認してください：
 
 - [ ] 画像ファイルが `src/assets/blog/` に保存されている
-- [ ] マークダウンでの参照パスが正しい（`../../../assets/blog/`）
+- [ ] マークダウンでの参照パスが正しい（`../../assets/blog/`）
 - [ ] ファイル名のスペルが正確（大文字小文字を区別）
 - [ ] ファイル拡張子が正しい（.jpg, .png など）
 - [ ] ファイルが破損していない
@@ -490,7 +491,7 @@ git push origin main
 
 **更新日を更新する場合:**
 ```yaml
-updatedDate: 2024-12-11
+updatedDate: 2026-12-11
 ```
 
 ### Q5: 投稿を削除したい

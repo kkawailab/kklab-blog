@@ -5,15 +5,22 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
+import { withBase } from '../utils/url';
 
 type Props = CollectionEntry<'blog'>['data'];
 
-const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+const { title, description, author, pubDate, updatedDate, heroImage, tags } = Astro.props;
 ---
 
-<html lang="en">
+<html lang="ja">
 	<head>
-		<BaseHead title={title} description={description} />
+		<BaseHead
+			title={`${title} | ${SITE_TITLE}`}
+			description={description}
+			image={heroImage}
+			type="article"
+		/>
 		<style>
 			main {
 				width: calc(100% - 2em);
@@ -40,17 +47,43 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 				margin-bottom: 1em;
 				padding: 1em 0;
 				text-align: center;
-				line-height: 1;
+				line-height: 1.3;
 			}
 			.title h1 {
 				margin: 0 0 0.5em 0;
+				font-size: 2.2em;
 			}
-			.date {
+			.meta {
 				margin-bottom: 0.5em;
 				color: rgb(var(--gray));
 			}
 			.last-updated-on {
-				font-style: italic;
+				font-size: 0.85em;
+			}
+			.tags {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: center;
+				gap: 0.5em;
+				margin: 0 0 1em 0;
+				padding: 0;
+				list-style: none;
+				font-size: 0.75em;
+			}
+			.tags li {
+				padding: 0.1em 0.8em;
+				border-radius: 999px;
+				background: rgb(var(--gray-light));
+				color: rgb(var(--gray-dark));
+			}
+			.back {
+				margin-top: 3em;
+				font-size: 0.9em;
+			}
+			@media (max-width: 720px) {
+				.title h1 {
+					font-size: 1.6em;
+				}
 			}
 		</style>
 	</head>
@@ -64,18 +97,23 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 				</div>
 				<div class="prose">
 					<div class="title">
-						<div class="date">
+						<div class="meta">
 							<FormattedDate date={pubDate} />
-							{updatedDate && (
-								<div class="last-updated-on">
-									Last updated on <FormattedDate date={updatedDate} />
-								</div>
-							)}
+							<span> ・ {author}</span>
+							{
+								updatedDate && (
+									<div class="last-updated-on">
+										最終更新: <FormattedDate date={updatedDate} />
+									</div>
+								)
+							}
 						</div>
 						<h1>{title}</h1>
+						{tags.length > 0 && <ul class="tags" aria-label="タグ">{tags.map((tag) => <li>{tag}</li>)}</ul>}
 						<hr />
 					</div>
 					<slot />
+					<p class="back"><a href={withBase('/blog/')}>← 記事一覧へ戻る</a></p>
 				</div>
 			</article>
 		</main>
