@@ -9,6 +9,8 @@
 | ファイル | 内容 |
 | :--- | :--- |
 | [POSTING_GUIDE.md](./POSTING_GUIDE.md) | 投稿マニュアル（まずはこれ）。サイトの「[投稿の仕方](https://kklab.mobi/kklab-blog/guide/)」ページにも同じ内容が表示されます |
+| [AGENT_POSTING_GUIDE.md](./AGENT_POSTING_GUIDE.md) | コーディングエージェント（Claude Code など）から投稿する手順。サイトの「[コーディングエージェントから投稿する](https://kklab.mobi/kklab-blog/guide/agent/)」ページにも表示されます |
+| [AGENTS.md](./AGENTS.md) | エージェントが自動で読む指示書（投稿時のルール） |
 | [POSTING_GUIDE_DETAILED.md](./POSTING_GUIDE_DETAILED.md) | 投稿マニュアル（詳細版） |
 | [POSTING_GUIDE_HTML.html](./POSTING_GUIDE_HTML.html) | 投稿マニュアル（ブラウザ表示・印刷用） |
 | [POSTING_TEMPLATE.md](./POSTING_TEMPLATE.md) | 記事のひな形 |

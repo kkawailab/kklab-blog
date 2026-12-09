@@ -1,0 +1,18 @@
+---
+// 本文は、リポジトリ直下の AGENT_POSTING_GUIDE.md をそのまま表示する。
+// 内容を直すときは AGENT_POSTING_GUIDE.md を編集すれば、このページにも反映される。
+import { Content } from '../../../AGENT_POSTING_GUIDE.md';
+import DocPage from '../../layouts/DocPage.astro';
+import { withBase } from '../../utils/url';
+---
+
+<DocPage
+	title="コーディングエージェントから投稿する"
+	description="Claude Code などのコーディングエージェントを使って KKLab ブログに記事を投稿する手順。依頼文の例、守らせるルール、公開前の確認点を説明します。"
+>
+	<Fragment slot="lead">
+		コーディングエージェントに記事の作成と公開を手伝ってもらう方法です。自分で Markdown
+		を書いて投稿する場合は <a href={withBase('/guide/')}>投稿の仕方</a> をご覧ください。
+	</Fragment>
+	<Content />
+</DocPage>

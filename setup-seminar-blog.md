@@ -41,10 +41,16 @@
 - コピー&ペーストで使用可能
 - 必須フィールドを含む
 
-### 6. **DEPLOYMENT.md** （デプロイガイド）
+### 6. **AGENT_POSTING_GUIDE.md** （エージェント向け）
+Claude Code などのコーディングエージェントから投稿する手順
+- 依頼文の例
+- エージェントに守らせるルール（同じ内容を `AGENTS.md` にも記載）
+- 公開前の確認点
+
+### 7. **DEPLOYMENT.md** （デプロイガイド）
 公開の仕組みとトラブル対応
 
-### 7. **setup-seminar-blog.md** （このファイル）
+### 8. **setup-seminar-blog.md** （このファイル）
 プロジェクトの全体的な説明
 
 ---
@@ -98,6 +104,8 @@ kklab-blog/
 ├── POSTING_GUIDE_DETAILED.md   # 詳細なマニュアル
 ├── POSTING_GUIDE_HTML.html     # HTML版マニュアル
 ├── POSTING_TEMPLATE.md         # 投稿テンプレート
+├── AGENT_POSTING_GUIDE.md      # エージェントから投稿する手順
+├── AGENTS.md                   # エージェントが自動で読む指示書
 ├── DEPLOYMENT.md               # デプロイガイド
 ├── setup-seminar-blog.md       # このファイル
 ├── astro.config.mjs            # Astro設定
