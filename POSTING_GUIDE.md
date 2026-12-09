@@ -9,6 +9,7 @@
 - [記事の書き方](#記事の書き方)
 - [画像の追加](#画像の追加)
 - [投稿の公開](#投稿の公開)
+- [ghコマンドを使う](#ghコマンドを使う)
 - [よくある質問](#よくある質問)
 
 ---
@@ -18,6 +19,12 @@
 ### 1. リポジトリをクローン
 ```bash
 git clone https://github.com/kkawailab/kklab-blog.git
+cd kklab-blog
+```
+
+GitHub CLI（`gh` コマンド）を使う場合は、次のコマンドでもクローンできます。初回の準備は [ghコマンドを使う](#ghコマンドを使う) を見てください。
+```bash
+gh repo clone kkawailab/kklab-blog
 cd kklab-blog
 ```
 
@@ -223,6 +230,123 @@ tags: ["報告会", "研究進捗"]
 
 4. **デプロイの確認**  
    プッシュすると自動でビルドされ、1〜3 分ほどで https://kklab.mobi/kklab-blog/ に反映されます
+
+---
+
+## ghコマンドを使う
+
+GitHub CLI（`gh` コマンド）を使うと、GitHub へのログイン、クローン、公開状況の確認までをターミナルだけで行えます。`git` コマンドの代わりではなく、`git` と組み合わせて使います。
+
+### 準備（初回のみ）
+
+1. **インストール**  
+   https://cli.github.com/ からインストールします。パッケージマネージャーを使う場合は次のとおりです。
+   ```bash
+   # macOS（Homebrew）
+   brew install gh
+
+   # Windows（winget）
+   winget install --id GitHub.cli
+   ```
+
+2. **GitHub にログイン**
+   ```bash
+   gh auth login
+   ```
+   質問には次のように答えます。
+   - 利用先: **GitHub.com**
+   - Git の通信方式: **HTTPS**
+   - Git の認証に GitHub の認証情報を使うか: **Yes**
+   - ログイン方法: **ブラウザでログイン**（表示されたコードをブラウザに入力します）
+
+   これで `git push` のときにパスワードやトークンを聞かれなくなります。
+
+3. **ログインできたか確認**
+   ```bash
+   gh auth status
+   ```
+
+### リポジトリをクローンする
+
+```bash
+gh repo clone kkawailab/kklab-blog
+cd kklab-blog
+npm install
+```
+
+`git clone` と結果は同じですが、URL を調べる必要がなく、ログイン済みのアカウントでそのままプッシュできます。
+
+### 作業前に最新の状態にする
+
+他のメンバーの投稿を取り込んでから書き始めると、プッシュ時の衝突を防げます。
+
+```bash
+gh repo sync
+```
+
+`git pull` でも同じことができます。
+
+### 公開されたか確認する
+
+プッシュ後、サイトへの反映状況をターミナルで確認できます。
+
+```bash
+# 最近のデプロイの結果を一覧表示
+gh run list --workflow deploy.yml --limit 3
+
+# 実行中のデプロイを選び、終わるまで進行状況を表示
+gh run watch
+```
+
+一覧の左端が `completed` `success` なら公開済みです。`failure` の場合は、一覧に表示された ID を指定してエラー内容を確認します。
+
+```bash
+gh run view <ID> --log-failed
+```
+
+### 公開前に他のメンバーに見てもらう（プルリクエスト）
+
+`main` に直接プッシュするとすぐ公開されます。公開前に内容を確認してもらいたいときは、作業用のブランチを作ってプルリクエストを出します。
+
+```bash
+# 1. 作業用のブランチを作る（名前は自由）
+git switch -c post/my-post
+
+# 2. 記事を書いてコミットし、ブランチをプッシュ
+git add .
+git commit -m "新規投稿: タイトル"
+git push -u origin post/my-post
+
+# 3. プルリクエストを作成（タイトルと説明はコミットから自動入力）
+gh pr create --fill
+
+# 4. ブラウザで開いて確認・コメントしてもらう
+gh pr view --web
+
+# 5. 確認が済んだらマージ（ここで初めて公開されます）
+gh pr merge --squash --delete-branch
+```
+
+マージ後は `git switch main` で `main` に戻り、`gh repo sync` で最新の状態にしておきます。
+
+### ブラウザだけで投稿・修正する
+
+手元にリポジトリが無いときや、誤字を 1 か所直すだけのときは、GitHub の画面上で編集できます。
+
+```bash
+# 記事フォルダをブラウザで開く
+gh browse src/content/blog
+```
+
+開いたページで「Add file」→「Create new file」を選ぶと新しい記事を、既存のファイルを開いて鉛筆アイコンを押すと修正を、ブラウザ上で書けます。「Commit changes」を押すとそのまま公開されます。この方法ではローカルでのプレビューができないので、フロントマターの書式には特に注意してください。
+
+### 内容を変えずに再デプロイする
+
+サイトの表示がおかしいときなど、変更なしでビルドと公開をやり直せます。
+
+```bash
+gh workflow run deploy.yml
+```
 
 ---
 
