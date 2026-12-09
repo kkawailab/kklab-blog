@@ -6,7 +6,9 @@ import { defineConfig, fontProviders } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://example.com',
+	site: 'https://kkawailab.github.io/kklab-blog',
+	base: '/kklab-blog',
+	output: 'static',
 	integrations: [mdx(), sitemap()],
 	fonts: [
 		{
