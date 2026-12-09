@@ -3,6 +3,7 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { LAB_URL, REPO_URL, SITE_TITLE } from '../consts';
+import { withBase } from '../utils/url';
 ---
 
 <!doctype html>
@@ -34,7 +35,7 @@ import { LAB_URL, REPO_URL, SITE_TITLE } from '../consts';
 			<p>
 				記事は Markdown ファイルで書き、<a href={REPO_URL}>GitHub リポジトリ</a>
 				の <code>main</code> ブランチにプッシュすると数分で自動公開されます。詳しい手順は
-				<a href={`${REPO_URL}/blob/main/POSTING_GUIDE.md`}>投稿マニュアル</a>
+				<a href={withBase('/guide/')}>投稿の仕方</a>
 				を、ひな形は
 				<a href={`${REPO_URL}/blob/main/POSTING_TEMPLATE.md`}>投稿テンプレート</a>
 				をご覧ください。

@@ -20,11 +20,19 @@ const latestPosts = posts.slice(0, LATEST_COUNT);
 	<body>
 		<Header />
 		<main>
-			<h1>{SITE_TITLE}</h1>
-			<p>
-				名古屋市立大学 <a href={LAB_URL}>河合勝彦研究室 (KKLab)</a> のゼミブログです。
-				研究の進捗、ゼミ活動の記録、技術メモなどをメンバーが発信しています。
-			</p>
+			<section class="hero">
+				<p class="affiliation">名古屋市立大学 河合勝彦研究室</p>
+				<h1>{SITE_TITLE}</h1>
+				<p class="tagline">
+					<a href={LAB_URL}>河合勝彦研究室 (KKLab)</a> のゼミメンバーが運営するブログです。
+					研究の進捗、ゼミ活動の記録、技術メモなどを発信しています。
+				</p>
+				<p class="actions">
+					<a class="button primary" href={withBase('/blog/')}>記事一覧を見る</a>
+					<a class="button" href={withBase('/guide/')}>投稿の仕方</a>
+					<a class="button" href={LAB_URL}>研究室サイト</a>
+				</p>
+			</section>
 
 			<section>
 				<h2>新着記事</h2>
@@ -37,20 +45,83 @@ const latestPosts = posts.slice(0, LATEST_COUNT);
 					)
 				}
 			</section>
+
+			<section class="for-members">
+				<h2>ゼミメンバーの方へ</h2>
+				<p>
+					記事は Markdown ファイルを追加してプッシュするだけで公開できます。手順は
+					<a href={withBase('/guide/')}>投稿の仕方</a> をご覧ください。
+				</p>
+			</section>
 		</main>
 		<Footer />
 	</body>
 </html>
 
 <style>
+	.hero {
+		padding: 1.5em 0 2em;
+		text-align: center;
+		border-bottom: 1px solid rgb(var(--gray-light));
+	}
+	.affiliation {
+		margin: 0 0 0.3em;
+		font-size: 0.85em;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		color: rgb(var(--gray));
+	}
 	h1 {
-		font-size: 2.4em;
+		margin: 0 0 0.4em;
+		font-size: 2.8em;
+	}
+	.tagline {
+		margin: 0 auto 1.5em;
+		max-width: 34em;
+	}
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.75em;
+		margin: 0;
+	}
+	.button {
+		display: inline-block;
+		padding: 0.5em 1.3em;
+		border: 2px solid var(--accent);
+		border-radius: 999px;
+		font-size: 0.9em;
+		font-weight: 700;
+		text-decoration: none;
+		color: var(--accent);
+		background: white;
+		transition:
+			background 0.2s ease,
+			color 0.2s ease;
+	}
+	.button.primary,
+	.button:hover {
+		background: var(--accent);
+		color: white;
+	}
+	.button.primary:hover {
+		background: var(--accent-dark);
+		border-color: var(--accent-dark);
 	}
 	h2 {
-		margin-top: 1.5em;
+		margin-top: 1.8em;
 		font-size: 1.5em;
 	}
 	.more {
 		text-align: right;
+	}
+	.for-members p {
+		margin-top: 0.5em;
+	}
+	@media (max-width: 720px) {
+		h1 {
+			font-size: 2.1em;
+		}
 	}
 </style>

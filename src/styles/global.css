@@ -93,8 +93,14 @@ p {
 	font-size: 1.15em;
 }
 .prose table {
+	/* 列の多い表はスマホ幅で横スクロールさせ、ページ全体がはみ出さないようにする */
+	display: block;
+	overflow-x: auto;
 	margin-bottom: 2em;
 	border-collapse: collapse;
+}
+.prose pre {
+	overflow-x: auto;
 }
 .prose th,
 .prose td {

@@ -107,4 +107,4 @@ print(mean([1, 2, 3]))
 
 ---
 
-以上です。わからないことがあれば[投稿マニュアル](https://github.com/kkawailab/kklab-blog/blob/main/POSTING_GUIDE.md)も参照してください。
+以上です。わからないことがあれば[投稿の仕方](../../guide/)も参照してください。

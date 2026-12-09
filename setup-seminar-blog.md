@@ -114,7 +114,7 @@ kklab-blog/
 │   │   └── fonts/
 │   ├── components/            # Astro コンポーネント
 │   ├── layouts/               # ページレイアウト
-│   ├── pages/                 # ページコンポーネント
+│   ├── pages/                 # ページコンポーネント（guide.astro は POSTING_GUIDE.md を表示）
 │   ├── styles/                # CSS スタイル
 │   └── utils/                 # リンク生成などの共通処理
 └── public/                     # 静的アセット

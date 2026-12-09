@@ -11,8 +11,9 @@ import HeaderLink from './HeaderLink.astro';
 		</h2>
 		<div class="internal-links">
 			<HeaderLink href="/">ホーム</HeaderLink>
-			<HeaderLink href="/blog/">ブログ</HeaderLink>
-			<HeaderLink href="/about/">このブログについて</HeaderLink>
+			<HeaderLink href="/blog/">記事一覧</HeaderLink>
+			<HeaderLink href="/guide/">投稿の仕方</HeaderLink>
+			<HeaderLink href="/about/">ブログについて</HeaderLink>
 		</div>
 		<div class="external-links">
 			<a href={LAB_URL}>研究室サイト</a>
@@ -72,8 +73,21 @@ import HeaderLink from './HeaderLink.astro';
 		.external-links {
 			display: none;
 		}
+		nav {
+			justify-content: flex-start;
+		}
+		h2 {
+			width: 100%;
+			padding-top: 0.5em;
+		}
+		h2 a {
+			padding: 0 0.4em;
+		}
+		.internal-links {
+			font-size: 0.8em;
+		}
 		nav a {
-			padding: 0.75em 0.4em;
+			padding: 0.6em 0.4em;
 		}
 	}
 </style>
