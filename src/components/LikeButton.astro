@@ -1,0 +1,186 @@
+---
+// 記事の「いいね」ボタン。数は likes-api/（Cloudflare Workers）に保存する。
+// API に接続できたときだけ表示するので、JavaScript が無効な環境や API の障害時は何も出ない。
+import { LIKES_API_URL } from '../consts';
+
+interface Props {
+	/** 記事の ID（ファイル名から拡張子を除いたもの） */
+	slug: string;
+}
+
+const { slug } = Astro.props;
+// API が受け付ける形式の ID だけを対象にする（likes-api/src/index.ts の SLUG_PATTERN と同じ）。
+const enabled = LIKES_API_URL !== '' && /^[a-z0-9][a-z0-9-]{0,99}$/.test(slug);
+---
+
+{
+	enabled && (
+		<div class="like" data-like data-endpoint={`${LIKES_API_URL}/likes/${slug}`} hidden>
+			<button type="button" class="like-button" aria-pressed="false">
+				<svg class="like-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+					<path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" />
+				</svg>
+				<span>いいね</span>
+				<span class="like-count">0</span>
+			</button>
+			<p class="like-error" role="status"></p>
+		</div>
+	)
+}
+
+<script>
+	// 同じ読者のいいねを 1 件に数えるための、ランダムな ID。最初にいいねを押したときに作る。
+	const VOTER_KEY = 'kklab-blog:voter';
+	let memoryVoter: string | null = null;
+
+	function readVoter(): string | null {
+		try {
+			return localStorage.getItem(VOTER_KEY) ?? memoryVoter;
+		} catch {
+			return memoryVoter;
+		}
+	}
+
+	function ensureVoter(): string {
+		const existing = readVoter();
+		if (existing) return existing;
+		memoryVoter = crypto.randomUUID();
+		try {
+			localStorage.setItem(VOTER_KEY, memoryVoter);
+		} catch {
+			// 保存できない環境では、このページを開いている間だけ覚えておく。
+		}
+		return memoryVoter;
+	}
+
+	interface LikeState {
+		count: number;
+		liked: boolean;
+	}
+
+	async function request(endpoint: string, init?: RequestInit): Promise<LikeState> {
+		const response = await fetch(endpoint, init);
+		if (!response.ok) throw new Error(`likes API responded with ${response.status}`);
+		const data = await response.json();
+		return { count: Number(data.count) || 0, liked: data.liked === true };
+	}
+
+	function setup(root: HTMLElement) {
+		const endpoint = root.dataset.endpoint!;
+		const button = root.querySelector<HTMLButtonElement>('.like-button')!;
+		const countEl = root.querySelector<HTMLElement>('.like-count')!;
+		const errorEl = root.querySelector<HTMLElement>('.like-error')!;
+		let state: LikeState = { count: 0, liked: false };
+		let pending = false;
+
+		const render = (next: LikeState) => {
+			state = next;
+			button.setAttribute('aria-pressed', String(next.liked));
+			countEl.textContent = String(next.count);
+		};
+
+		button.addEventListener('click', async () => {
+			if (pending) return;
+			pending = true;
+			errorEl.textContent = '';
+			const previous = state;
+			const liked = !previous.liked;
+			// 押した結果をすぐ画面に出し、失敗したら元に戻す。
+			render({ liked, count: Math.max(0, previous.count + (liked ? 1 : -1)) });
+			try {
+				render(
+					await request(endpoint, {
+						method: 'POST',
+						headers: { 'Content-Type': 'application/json' },
+						body: JSON.stringify({ voter: ensureVoter(), liked }),
+					}),
+				);
+			} catch {
+				render(previous);
+				errorEl.textContent = 'いいねを送信できませんでした。時間をおいてもう一度お試しください。';
+			} finally {
+				pending = false;
+			}
+		});
+
+		const voter = readVoter();
+		request(voter ? `${endpoint}?voter=${encodeURIComponent(voter)}` : endpoint)
+			.then((loaded) => {
+				render(loaded);
+				root.hidden = false;
+			})
+			.catch(() => {
+				// API に接続できないときは、ボタンを出さない。
+			});
+	}
+
+	document.querySelectorAll<HTMLElement>('[data-like]').forEach(setup);
+</script>
+
+<style>
+	.like {
+		margin-top: 3em;
+		text-align: center;
+	}
+	.like-button {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5em;
+		padding: 0.5em 1.2em;
+		border: 1px solid rgb(var(--gray-light));
+		border-radius: 999px;
+		background: #fff;
+		color: rgb(var(--gray-dark));
+		font: inherit;
+		font-size: 0.85em;
+		line-height: 1.4;
+		cursor: pointer;
+		transition:
+			border-color 0.15s ease,
+			background-color 0.15s ease,
+			color 0.15s ease;
+	}
+	.like-button:hover {
+		border-color: #e0245e;
+	}
+	.like-button:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
+	}
+	.like-icon {
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.8;
+		stroke-linejoin: round;
+		transition: transform 0.15s ease;
+	}
+	.like-count {
+		min-width: 1ch;
+		font-variant-numeric: tabular-nums;
+		font-weight: 700;
+	}
+	.like-button[aria-pressed='true'] {
+		border-color: #e0245e;
+		background: #fdecf1;
+		color: #b3123f;
+	}
+	.like-button[aria-pressed='true'] .like-icon {
+		fill: #e0245e;
+		stroke: #e0245e;
+		transform: scale(1.15);
+	}
+	.like-error {
+		margin: 0.6em 0 0;
+		color: #b3123f;
+		font-size: 0.75em;
+	}
+	.like-error:empty {
+		display: none;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.like-button,
+		.like-icon {
+			transition: none;
+		}
+	}
+</style>

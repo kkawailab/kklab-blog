@@ -1,0 +1,30 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	// ブログ記事の「いいね」を数える API。公開先は https://kklab-blog-likes.<アカウントのサブドメイン>.workers.dev
+	"name": "kklab-blog-likes",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-01",
+	"workers_dev": true,
+	"vars": {
+		// この API を呼び出してよいサイトのオリジン（カンマ区切り）。
+		// ローカルで試すときは `npm run dev` が http://localhost:4321 に置き換える。
+		"ALLOWED_ORIGINS": "https://kklab.mobi"
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "kklab-blog-likes",
+			// `npx wrangler d1 create kklab-blog-likes` で作ったデータベースの ID
+			"database_id": "00000000-0000-0000-0000-000000000000",
+			"migrations_dir": "migrations"
+		}
+	],
+	"ratelimits": [
+		{
+			// いいねの連打を抑える。同じ IP アドレスからの書き込みは 1 分間に 20 回まで。
+			"name": "WRITE_LIMITER",
+			"namespace_id": "4321",
+			"simple": { "limit": 20, "period": 60 }
+		}
+	]
+}

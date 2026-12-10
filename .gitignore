@@ -13,6 +13,10 @@ yarn-error.log*
 pnpm-debug.log*
 
 
+# Cloudflare Workers (likes-api) のローカル状態
+.wrangler/
+.dev.vars
+
 # environment variables
 .env
 .env.production
