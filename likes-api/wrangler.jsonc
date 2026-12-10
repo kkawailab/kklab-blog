@@ -1,6 +1,6 @@
 {
 	"$schema": "./node_modules/wrangler/config-schema.json",
-	// ブログ記事の「いいね」を数える API。公開先は https://kklab-blog-likes.<アカウントのサブドメイン>.workers.dev
+	// ブログ記事の「いいね」を数える API。公開先は https://kklab-blog-likes.katzkawai.workers.dev
 	"name": "kklab-blog-likes",
 	"main": "src/index.ts",
 	"compatibility_date": "2026-12-01",
@@ -15,7 +15,7 @@
 			"binding": "DB",
 			"database_name": "kklab-blog-likes",
 			// `npx wrangler d1 create kklab-blog-likes` で作ったデータベースの ID
-			"database_id": "00000000-0000-0000-0000-000000000000",
+			"database_id": "a81550b5-cd6b-48f0-a700-77a2c2d042fe",
 			"migrations_dir": "migrations"
 		}
 	],

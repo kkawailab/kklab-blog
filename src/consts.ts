@@ -12,7 +12,7 @@ export const LAB_URL = 'https://kklab.mobi/';
 export const REPO_URL = 'https://github.com/kkawailab/kklab-blog';
 
 /** 本番の「いいね」API の URL（`likes-api/` をデプロイしたときに表示される URL） */
-const LIKES_API_PRODUCTION_URL = '';
+const LIKES_API_PRODUCTION_URL = 'https://kklab-blog-likes.katzkawai.workers.dev';
 
 /**
  * 記事の「いいね」を保存する API（`likes-api/` の Cloudflare Worker）の URL。末尾に `/` は付けない。
