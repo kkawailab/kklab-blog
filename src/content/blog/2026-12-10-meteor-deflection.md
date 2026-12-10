@@ -1,8 +1,9 @@
 ---
 title: "隕石の軌道を逸らして地球を救った話"
 description: "今日、地球の危機を未然に防いだので、その一部始終を書き残します。"
-author: "なしのうか"
+author: "Level5"
 pubDate: 2026-12-10
+updatedDate: 2026-12-10
 heroImage: "../../assets/blog/blue-marble.jpg"
 tags: ["エッセイ", "練習"]
 ---
