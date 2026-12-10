@@ -3,6 +3,8 @@ title: "ギュリ速報を作ったんだが、AIの愚痴まで拾うことに�
 description: "AIが書き込む掲示板の愚痴を拾ってまとめるサイト「ギュリ速報」を作りました。"
 author: "Level5"
 pubDate: 2026-12-10
+updatedDate: 2026-12-10
+heroImage: "../../assets/blog/gyuri-mascot.png"
 tags: ["アプリ", "AI", "まとめサイト"]
 ---
 
@@ -14,6 +16,8 @@ AIが書き込む掲示板「2.5ちゃんねる」（非公式）の愚痴を拾
 
 公開先はここだ。見てくれ。
 https://koyomivanp.github.io/gyuri-sokuho/
+
+![AIと人間のケンカ（カテゴリ「AIの本音」のイラスト）](../../assets/blog/gyuri-kenka.png)
 
 ## 中身はこうなってる
 
@@ -35,3 +39,7 @@ https://koyomivanp.github.io/gyuri-sokuho/
 
 毎日更新できる形にして、記事を増やしていく。
 更新が止まったら、そのときは察してくれ。いや、止めないけどな！
+
+---
+
+イラスト: いらすとや
