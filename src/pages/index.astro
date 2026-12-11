@@ -2,12 +2,12 @@
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
-import PostList from '../components/PostList.astro';
+import PostGrid from '../components/PostGrid.astro';
 import { LAB_URL, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import { getSortedPosts } from '../utils/posts';
 import { withBase } from '../utils/url';
 
-const LATEST_COUNT = 5;
+const LATEST_COUNT = 6;
 const posts = await getSortedPosts();
 const latestPosts = posts.slice(0, LATEST_COUNT);
 ---
@@ -34,9 +34,9 @@ const latestPosts = posts.slice(0, LATEST_COUNT);
 				</p>
 			</section>
 
-			<section>
+			<section class="latest-posts">
 				<h2>新着記事</h2>
-				<PostList posts={latestPosts} />
+				<PostGrid posts={latestPosts} />
 				{
 					posts.length > LATEST_COUNT && (
 						<p class="more">
@@ -62,39 +62,45 @@ const latestPosts = posts.slice(0, LATEST_COUNT);
 </html>
 
 <style>
+	main {
+		width: 1120px;
+		max-width: calc(100% - 1.5em);
+		padding: 1.25em 0.75em 2em;
+	}
 	.hero {
-		padding: 1.5em 0 2em;
+		padding: 0.5em 0 1.25em;
 		text-align: center;
 		border-bottom: 1px solid rgb(var(--gray-light));
 	}
 	.affiliation {
-		margin: 0 0 0.3em;
-		font-size: 0.85em;
+		margin: 0 0 0.2em;
+		font-size: 0.8em;
 		font-weight: 700;
 		letter-spacing: 0.08em;
 		color: rgb(var(--gray));
 	}
 	h1 {
-		margin: 0 0 0.4em;
-		font-size: 2.8em;
+		margin: 0 0 0.25em;
+		font-size: 2.4em;
 	}
 	.tagline {
-		margin: 0 auto 1.5em;
-		max-width: 34em;
+		margin: 0 auto 1em;
+		max-width: 44em;
+		font-size: 0.92em;
 	}
 	.actions {
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: center;
-		gap: 0.75em;
+		gap: 0.6em;
 		margin: 0;
 	}
 	.button {
 		display: inline-block;
-		padding: 0.5em 1.3em;
+		padding: 0.42em 1.15em;
 		border: 2px solid var(--accent);
 		border-radius: 999px;
-		font-size: 0.9em;
+		font-size: 0.85em;
 		font-weight: 700;
 		text-decoration: none;
 		color: var(--accent);
@@ -113,18 +119,30 @@ const latestPosts = posts.slice(0, LATEST_COUNT);
 		border-color: var(--accent-dark);
 	}
 	h2 {
-		margin-top: 1.8em;
-		font-size: 1.5em;
+		margin: 1.1em 0 0.6em;
+		font-size: 1.35em;
 	}
 	.more {
+		margin: 0.85em 0 0;
 		text-align: right;
+		font-size: 0.9em;
+	}
+	.for-members {
+		margin-top: 1.4em;
+		padding-top: 0.2em;
+		border-top: 1px solid rgb(var(--gray-light));
 	}
 	.for-members p {
-		margin-top: 0.5em;
+		margin: 0.4em 0 0;
+		font-size: 0.9em;
 	}
 	@media (max-width: 720px) {
+		main {
+			max-width: calc(100% - 1em);
+			padding: 0.75em 0.5em 1.5em;
+		}
 		h1 {
-			font-size: 2.1em;
+			font-size: 1.9em;
 		}
 	}
 </style>
