@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
+import { LIKES_API_URL } from '../consts';
 import { withBase } from '../utils/url';
 import FormattedDate from './FormattedDate.astro';
 
@@ -9,43 +10,109 @@ interface Props {
 }
 
 const { posts } = Astro.props;
+// likes-api/src/index.ts の SLUG_PATTERN と同じ形式の ID だけを対象にする。
+const SLUG_PATTERN = /^[a-z0-9][a-z0-9-]{0,99}$/;
 ---
 
 <ul class="post-grid">
 	{
-		posts.map((post) => (
-			<li class="post-tile">
-				<a class="post-card" href={withBase(`/blog/${post.id}/`)}>
-					<div class:list={['card-media', { 'no-image': !post.data.heroImage }]}>
-						{post.data.heroImage ? (
-							<Image src={post.data.heroImage} width={640} height={360} alt="" />
-						) : (
-							<span class="placeholder-label" aria-hidden="true">
-								{post.data.tags[0] ?? 'KKLab'}
-							</span>
-						)}
-					</div>
-					<div class="card-body">
-						<p class="post-meta">
-							<FormattedDate date={post.data.pubDate} />
-							<span> ・ {post.data.author}</span>
-						</p>
-						<h3 class="post-title">{post.data.title}</h3>
-						<p class="post-description">{post.data.description}</p>
-						{post.data.tags.length > 0 && (
-							<div class="post-tags">
-								{post.data.tags.map((tag) => (
-									<span class="tag">{tag}</span>
-								))}
-							</div>
-						)}
-					</div>
-				</a>
-			</li>
-		))
+		posts.map((post) => {
+			const likeEnabled = LIKES_API_URL !== '' && SLUG_PATTERN.test(post.id);
+			return (
+				<li class="post-tile">
+					<a class="post-card" href={withBase(`/blog/${post.id}/`)}>
+						<div class:list={['card-media', { 'no-image': !post.data.heroImage }]}>
+							{post.data.heroImage ? (
+								<Image src={post.data.heroImage} width={640} height={360} alt="" />
+							) : (
+								<span class="placeholder-label" aria-hidden="true">
+									{post.data.tags[0] ?? 'KKLab'}
+								</span>
+							)}
+						</div>
+						<div class="card-body">
+							<p class="post-meta">
+								<FormattedDate date={post.data.pubDate} />
+								<span> ・ {post.data.author}</span>
+							</p>
+							<h3 class="post-title">{post.data.title}</h3>
+							<p class="post-description">{post.data.description}</p>
+							{(post.data.tags.length > 0 || likeEnabled) && (
+								<div class="card-footer">
+									{post.data.tags.length > 0 && (
+										<div class="post-tags">
+											{post.data.tags.map((tag) => (
+												<span class="tag">{tag}</span>
+											))}
+										</div>
+									)}
+									{likeEnabled && (
+										<span
+											class="card-likes"
+											data-like-badge
+											data-endpoint={`${LIKES_API_URL}/likes/${post.id}`}
+											hidden
+										>
+											<svg
+												class="like-icon"
+												viewBox="0 0 24 24"
+												width="14"
+												height="14"
+												aria-hidden="true"
+											>
+												<path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" />
+											</svg>
+											<span class="like-count">0</span>
+										</span>
+									)}
+								</div>
+							)}
+						</div>
+					</a>
+				</li>
+			);
+		})
 	}
 </ul>
 {posts.length === 0 && <p>まだ記事がありません。</p>}
+
+<script>
+	const VOTER_KEY = 'kklab-blog:voter';
+
+	function readVoter(): string | null {
+		try {
+			return localStorage.getItem(VOTER_KEY);
+		} catch {
+			return null;
+		}
+	}
+
+	async function loadBadge(badge: HTMLElement, voter: string | null) {
+		const endpoint = badge.dataset.endpoint;
+		const countEl = badge.querySelector<HTMLElement>('.like-count');
+		if (!endpoint || !countEl) return;
+
+		try {
+			const url = voter ? `${endpoint}?voter=${encodeURIComponent(voter)}` : endpoint;
+			const response = await fetch(url);
+			if (!response.ok) return;
+			const data = await response.json();
+			const count = Number(data.count) || 0;
+			const liked = data.liked === true;
+			countEl.textContent = String(count);
+			badge.dataset.liked = String(liked);
+			badge.setAttribute('aria-label', `いいね ${count}件`);
+			badge.hidden = false;
+		} catch {
+			// API に接続できないときは表示しない。
+		}
+	}
+
+	const voter = readVoter();
+	document.querySelectorAll<HTMLElement>('[data-like-badge]').forEach((badge) => {
+		loadBadge(badge, voter);
+	});
+</script>
 
 <style>
 	.post-grid {
@@ -141,11 +208,17 @@ const { posts } = Astro.props;
 		-webkit-box-orient: vertical;
 		overflow: hidden;
 	}
+	.card-footer {
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 0.5em;
+		margin-top: auto;
+	}
 	.post-tags {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.35em;
-		margin-top: auto;
 	}
 	.tag {
 		display: inline-block;
@@ -155,6 +228,34 @@ const { posts } = Astro.props;
 		color: rgb(var(--gray-dark));
 		font-size: 0.68em;
 		line-height: 1.5;
+	}
+	.card-likes {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25em;
+		flex-shrink: 0;
+		margin-left: auto;
+		color: rgb(var(--gray));
+		font-size: 0.72em;
+		font-weight: 700;
+		font-variant-numeric: tabular-nums;
+		line-height: 1.4;
+	}
+	.card-likes[hidden] {
+		display: none;
+	}
+	.card-likes .like-icon {
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.9;
+		stroke-linejoin: round;
+	}
+	.card-likes[data-liked='true'] {
+		color: #b3123f;
+	}
+	.card-likes[data-liked='true'] .like-icon {
+		fill: #e0245e;
+		stroke: #e0245e;
 	}
 	@media (max-width: 960px) {
 		.post-grid {
