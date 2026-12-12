@@ -1,7 +1,7 @@
 ---
 title: "晴れた川辺をワンコと一緒に散歩しました"
 description: "仕事の忙しさと長雨でなかなか散歩に行けませんでしたが、今日は晴れてワンコと川辺を一緒に散歩でき、楽しい時間を過ごしました。"
-author: "ブログ管理者"
+author: "河合勝彦"
 pubDate: 2026-12-12
 updatedDate: 2026-12-12
 heroImage: "../../assets/blog/2026-12-12-cream-french-bulldog-walk.jpg"
