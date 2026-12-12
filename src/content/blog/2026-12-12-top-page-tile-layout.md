@@ -4,6 +4,7 @@ description: "ブログのトップページの余白を狭め、新着記事を
 author: "ゼミ管理者"
 pubDate: 2026-12-12
 updatedDate: 2026-12-12
+heroImage: "../../assets/blog/2026-12-12-top-page-tile-layout-hero.jpg"
 tags: ["お知らせ", "デザイン"]
 ---
 
