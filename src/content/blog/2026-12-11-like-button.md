@@ -3,6 +3,8 @@ title: "記事に「いいね」ボタンが付きました"
 description: "各記事の本文の下に、いいねボタンを追加しました。ログインなしで押せます。使い方と、数え方の仕組みを紹介します。"
 author: "ゼミ管理者"
 pubDate: 2026-12-11
+updatedDate: 2026-12-12
+heroImage: "../../assets/blog/2026-12-11-like-button-hero.jpg"
 tags: ["お知らせ"]
 ---
 
