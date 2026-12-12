@@ -1,8 +1,9 @@
 ---
 title: "Markdown 記法サンプル"
 description: "このブログで使える Markdown の書き方と、実際の表示を確認できる見本記事です。"
-author: "ゼミ管理者"
+author: "サイト管理者"
 pubDate: 2026-12-09
+updatedDate: 2026-12-12
 heroImage: "../../assets/blog-placeholder-1.jpg"
 tags: ["ガイド"]
 ---

@@ -1,7 +1,7 @@
 ---
 title: "トップページのレイアウトを更新しました"
 description: "ブログのトップページの余白を狭め、新着記事をカード型のタイル表示に変更しました。変更点と、記事を書くメンバー向けのポイントをまとめます。"
-author: "ゼミ管理者"
+author: "サイト管理者"
 pubDate: 2026-12-12
 updatedDate: 2026-12-12
 heroImage: "../../assets/blog/2026-12-12-top-page-tile-layout-hero.jpg"

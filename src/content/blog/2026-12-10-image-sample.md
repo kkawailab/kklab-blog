@@ -1,8 +1,9 @@
 ---
 title: "画像を使った記事のサンプル"
 description: "図・グラフ・写真を入れた記事の見本です。研究の進捗報告を例に、画像の置き場所と書き方を説明します。"
-author: "ゼミ管理者"
+author: "サイト管理者"
 pubDate: 2026-12-10
+updatedDate: 2026-12-12
 heroImage: "../../assets/blog-placeholder-4.jpg"
 tags: ["ガイド", "サンプル"]
 ---
