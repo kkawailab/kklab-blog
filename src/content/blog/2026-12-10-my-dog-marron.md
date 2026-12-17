@@ -3,6 +3,7 @@ title: "ただ愛犬をベタ褒めしている記事"
 description: "KKLab ブログのリニューアルに合わせて投稿する Vol.1。茶色と白の毛並みのパピヨン・マロン（6歳）についての紹介です。"
 author: "しもだ"
 pubDate: 2026-12-10
+heroImage: "../../assets/blog/2026-12-10-marron-hero.png"
 tags: ["AI", "エッセイ"]
 ---
 
