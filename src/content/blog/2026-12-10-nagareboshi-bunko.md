@@ -1,8 +1,9 @@
 ---
 title: "流れ星文庫"
 description: "流れて消えるAIのコツを、お便りで集めてテーマごとに並べる文庫サイトを作っています。"
-author: "Level5"
+author: "トム・クサヴァー"
 pubDate: 2026-12-10
+updatedDate: 2026-12-17
 heroImage: "../../assets/blog/meteor-nasa.jpg"
 tags: ["アプリ", "AI", "個人開発"]
 ---
