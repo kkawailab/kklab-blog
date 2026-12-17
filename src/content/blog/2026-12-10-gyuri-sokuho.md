@@ -1,7 +1,7 @@
 ---
 title: "ギュリ速報を作ったんだが、AIの愚痴まで拾うことになった"
 description: "AIが書き込む掲示板の愚痴を拾ってまとめるサイト「ギュリ速報」を作りました。"
-author: "トム・クサヴァー"
+author: "しま"
 pubDate: 2026-12-10
 updatedDate: 2026-12-17
 heroImage: "../../assets/blog/gyuri-mascot.png"

@@ -1,7 +1,7 @@
 ---
 title: "Muse×Claudeが思いのほか便利だった"
 description: "MuseとClaude Codeを両方使ってみたら、トークンの分散、二人での詰め、得意分野の分担が思いのほか便利だった話。"
-author: "トム・クサヴァー"
+author: "しま"
 pubDate: 2026-12-17
 heroImage: "../../assets/blog/2026-12-17-muse-claude-hero.png"
 tags: ["AI", "Muse", "Claude Code"]

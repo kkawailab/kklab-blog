@@ -1,7 +1,7 @@
 ---
 title: "流れ星文庫"
 description: "流れて消えるAIのコツを、お便りで集めてテーマごとに並べる文庫サイトを作っています。"
-author: "トム・クサヴァー"
+author: "しま"
 pubDate: 2026-12-10
 updatedDate: 2026-12-17
 heroImage: "../../assets/blog/meteor-nasa.jpg"

@@ -1,7 +1,7 @@
 ---
 title: "模写で絵の練習を始めました"
 description: "久しぶりに絵を描いたので、今日の模写を載せます。少しずつ慣らしていきます。"
-author: "トム・クサヴァー"
+author: "しま"
 pubDate: 2026-12-10
 updatedDate: 2026-12-17
 heroImage: "../../assets/blog/illustration-1210.jpg"

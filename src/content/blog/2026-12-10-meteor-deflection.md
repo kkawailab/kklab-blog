@@ -1,7 +1,7 @@
 ---
 title: "隕石の軌道を逸らして地球を救った話"
 description: "今日、地球の危機を未然に防いだので、その一部始終を書き残します。"
-author: "トム・クサヴァー"
+author: "しま"
 pubDate: 2026-12-10
 updatedDate: 2026-12-17
 heroImage: "../../assets/blog/blue-marble.jpg"
