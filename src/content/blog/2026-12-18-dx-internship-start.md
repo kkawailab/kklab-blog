@@ -1,9 +1,9 @@
 ---
 title: "実は、長期インターンをしています"
 description: "実は12月から、不動産会社の社内DXを推進する部署で長期インターンをしています。AIを使いまくってコーディングしています。"
-author: "おすし"
-pubDate: 2026-12-17
-heroImage: "../../assets/blog/2026-12-17-dx-internship-hero.svg"
+author: "kato"
+pubDate: 2026-12-18
+heroImage: "../../assets/blog/2026-12-18-dx-internship-hero.svg"
 tags: ["AI", "日常"]
 ---
 
