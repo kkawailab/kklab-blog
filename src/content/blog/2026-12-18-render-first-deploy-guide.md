@@ -1,10 +1,11 @@
 ---
 title: "Render で初めての Web アプリをデプロイする手順 — 授業やゼミで無料・安価に始めるガイド"
-description: "Render 公式ドキュメント（Your First Render Deploy）をもとに、無料枠を使って最初の Web サービスや静的サイトを公開する手順、教育用途で始めやすい理由と注意点、初心者向け用語集をまとめます。"
+description: "Render 公式ドキュメント（Your First Render Deploy）をもとに、無料枠を使って最初の Web サービスや静的サイトを公開する手順、コーディングエージェントでのプロンプト例、教育用途で始めやすい理由と注意点、初心者向け用語集をまとめます。"
 author: "サイト管理者"
 pubDate: 2026-12-18
+updatedDate: 2026-12-18
 heroImage: "../../assets/blog/2026-12-18-render-first-deploy-guide-hero.jpg"
-tags: ["ガイド", "アプリ", "ゼミ"]
+tags: ["ガイド", "アプリ", "ゼミ", "AIエージェント"]
 ---
 
 先の [Railway の活用記事](../2026-12-18-railway-websites-ideas/) に続いて、もうひとつの有力なクラウドプラットフォームである **Render** のデプロイ手順を紹介します。
@@ -100,12 +101,58 @@ render services create \
 
 ### コーディングエージェントを使う方法
 
-Render は Claude Code、Codex、Cursor、OpenCode などのコーディングエージェント向けに公式のスキル（`render-deploy` / `render-debug`）も提供しています。Render CLI 経由でスキルを導入すれば、自然言語のプロンプトで無料プランへのデプロイやデバッグを任せられます。
+Render は Claude Code、Codex、Cursor、OpenCode などのコーディングエージェント向けに公式のスキル（`render-deploy` / `render-debug`）を提供しています。Render CLI をインストールして `render login` を済ませたあと、次のコマンドでスキルを導入し、エージェントを再起動して読み込みます（プライベートリポジトリをデプロイする場合は、先に Render Dashboard で Git プロバイダーを連携しておきます）。
 
 ```bash
 # Claude Code 向けの導入例（codex / cursor / opencode も指定可能）
 render skills install --tool claude --skill render-deploy --skill render-debug
 ```
+
+導入後は、コーディングエージェントに自然言語のプロンプトで指示するだけで、リポジトリの解析からビルド設定の判断、無料プランでのデプロイやエラー調査まで任せられます。
+
+#### プロンプト例 1: 無料プランで Web Service を初めてデプロイする
+
+公式ドキュメントでは、たとえば次のようなプロンプトが紹介されています（英語でも日本語でも指示できます）。
+
+```text
+このリポジトリ（https://github.com/<ユーザー名>/<リポジトリ名>）を、
+Render の Free プランで Web Service としてデプロイしてください。
+サービス名は "my-seminar-app"、対象ブランチは main にしてください。
+リポジトリの構成からビルドコマンドとスタートコマンドを判断し、
+デプロイ完了後に公開 URL（onrender.com）と設定内容を教えてください。
+有料プランになる設定は選ばないでください。
+```
+
+#### プロンプト例 2: 静的サイト（Static Site）を無料で公開する
+
+```text
+この Astro（または Vite）のリポジトリを、Render の Static Site として無料で公開してください。
+ビルドコマンドと公開ディレクトリをコードから確認して設定し、
+デプロイ完了後に公開 URL と実行内容を報告してください。
+```
+
+#### プロンプト例 3: デプロイ失敗やエラーの原因をログから調べる
+
+```text
+Render にデプロイしたサービス "my-seminar-app" が Failed（または起動エラー）になっています。
+render-debug スキルやデプロイログを使って原因を調べ、
+初心者にもわかるように原因と修正方針を説明してください。
+コードの修正や再デプロイは、私が確認してから進めてください。
+```
+
+#### プロンプト例 4: 環境変数の設定を安全に進める
+
+```text
+このアプリを Render 上で動かすために必要な環境変数の一覧をコードから調べて教えてください。
+実際の API キーやパスワードの値は私自身が Render Dashboard から入力するので、
+必要な変数名と用途だけを一覧でまとめてください。
+```
+
+#### コーディングエージェントに任せるときの注意点
+
+- **ログインと Git 連携は自分で済ませておく**: `render login` や Render Dashboard での Git プロバイダー連携は、あらかじめ自分の手で完了させておきます。
+- **Free プランであることを明記する**: 意図しない課金を防ぐため、「Free プランを使うこと」「有料設定や削除の前には必ず確認すること」をプロンプトに添えておくと安心です。
+- **API キーなどの機密情報をプロンプトに直接貼らない**: 秘密情報の値はチャット欄に入力せず、必要な変数名だけを確認して Render Dashboard の Environment 画面から自分で設定します。
 
 ## 教育・学習で無料枠を使うときの注意点
 
@@ -133,6 +180,8 @@ Render の無料枠（Free プラン）は授業課題やプロトタイプ検�
 - **エフェメラル（一時的）ファイルシステム**: サーバーの再起動や再デプロイのたびに中身が初期化される保存領域のこと。永続的に残したいデータはデータベースなど別の場所に保存する必要がある。
 - **CLI（Command Line Interface）**: マウスで操作する画面（GUI / Dashboard）ではなく、ターミナルに文字コマンドを入力してツールやクラウドサービスを操作する方法。
 - **マネージドデータベース（Render Postgres / Key Value）**: データベースの導入や運用をクラウド事業者が代行してくれるサービス。Render では関係データベースの PostgreSQL や、高速なキャッシュなどに使う Redis 互換の Key Value が用意されている。
+- **コーディングエージェント**: Claude Code や Codex、Cursor のように、ソースコードの読み書きや CLI コマンドの実行を通じて開発・デプロイ作業を手伝ってくれる AI ツール。
+- **プロンプト / スキル（`render-deploy` / `render-debug`）**: AI エージェントに自然言語で伝える指示文を「プロンプト」、Render のデプロイやログ調査の手順をエージェントに覚えさせる公式の拡張機能を「スキル」と呼ぶ。
 
 ---
 
@@ -143,3 +192,4 @@ Render の無料枠（Free プラン）は授業課題やプロトタイプ検�
 - [Render 公式サイト](https://render.com/)
 - [Render 料金ページ](https://render.com/pricing)
 - [無料静的ホスティング「Railway Websites」が登場 — ゼミでの Railway 活用を考えてみよう](../2026-12-18-railway-websites-ideas/)
+- [初心者向け：Railway CLI を使ってターミナルから Web アプリをデプロイする方法](../2026-12-18-railway-cli-deploy-guide/)
